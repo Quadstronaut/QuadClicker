@@ -12,7 +12,7 @@ depends=('qt6-base' 'libxtst' 'libxss' 'xcb-util-cursor' 'hicolor-icon-theme')
 provides=('quadclicker')
 conflicts=('quadclicker')
 source=("quadclicker-$pkgver-linux-x86_64.tar.gz::$url/releases/download/v$pkgver/quadclicker-$pkgver-linux-x86_64.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('91c34c0b5dcd005f09733ca0a6e01c206bf8793a060fbde29e7d5fbfe98414d3')
 
 package() {
   cp -a "$srcdir/usr" "$pkgdir/usr"
