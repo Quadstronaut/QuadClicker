@@ -1,0 +1,38 @@
+name: Update manifests
+
+# release.yml only stages a DRAFT, so the Scoop manifest and AUR PKGBUILD cannot move until a human
+# publishes it. This runs at that moment and opens a PR with the new version and hashes (QCLK-9).
+# Needs Settings > Actions > "Allow GitHub Actions to create and approve pull requests".
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  manifests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: master
+      - name: Point bucket and PKGBUILD at the published release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          gh release download "$TAG" --pattern SHA256SUMS.txt --dir "$RUNNER_TEMP"
+          scripts/update-manifests.sh "$TAG" "$RUNNER_TEMP/SHA256SUMS.txt"
+          git diff --quiet && { echo "manifests already at $TAG"; exit 0; }
+          branch="manifests-$TAG"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add bucket/quadclicker.json packaging/aur/PKGBUILD
+          git commit -m "QCLK-9 Point manifests at $TAG"
+          git push origin "$branch"
+          gh pr create --base master --head "$branch" \
+            --title "QCLK-9 Point manifests at $TAG" \
+            --body "Automatic: scripts/update-manifests.sh $TAG against the published SHA256SUMS.txt."

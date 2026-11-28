@@ -83,7 +83,7 @@ QuadClicker/
 ├── macos/              ← SwiftUI / Swift
 ├── linux/              ← Qt6 / C++
 ├── .github/workflows/  ← CI/CD per platform + release
-├── Chocolatey/         ← Chocolatey package manifest (pinned at v0.1.1)
+├── Chocolatey/         ← Chocolatey package manifest (pinned at v0.1.1, waits for signing)
 ├── bucket/             ← Scoop bucket manifest (this repo is its own bucket)
 ├── packaging/          ← .deb, .rpm, AppImage, apt/dnf repo, AUR recipes
 ├── scripts/            ← version check/bump, manifest updater
@@ -349,18 +349,18 @@ Builds come from [GitHub Releases](https://github.com/Quadstronaut/QuadClicker/r
 > - **Linux:** no signing prompt, but check the checksum.
 
 > [!NOTE]
-> **State today.** The only published release is **v0.1.1** (Windows `QuadClicker.exe`). The Linux and macOS files, the zip, and the checksums below arrive with the next release (**v0.2.2**), which the release workflow stages as a *draft* for the maintainer to review and publish. Instructions that name a v0.2.2 file work once that release is published.
+> **State today.** The latest release is **v0.2.2**, published with the Windows exe and zip, Linux `.deb` / `.rpm` / AppImage / tarball, an unsigned macOS zip, and `SHA256SUMS.txt`. The Scoop manifest points at it. **AUR is not published:** there is no `quadclicker-bin` package on aur.archlinux.org yet, only the recipe in this repo. Chocolatey stays at v0.1.1 and is not offered until signing.
 
 ### 🧭 At a glance
 
 | Platform | Pick | Status |
 |:---|:---|:---:|
-| 🪟 Windows x64 | Scoop · portable zip · bare `QuadClicker.exe` | Scoop and exe: ✅ v0.1.1 · zip: next release |
-| 🐧 Debian / Ubuntu 24.04+ | `.deb` | next release |
-| 🐧 Fedora | `.rpm` | next release |
-| 🐧 any distro | AppImage | next release |
-| 🐧 Arch | AUR `quadclicker-bin` | after maintainer pushes it |
-| 🍎 macOS (Apple Silicon) | unsigned `.zip` | ⚠️ next release, never run on a physical Mac |
+| 🪟 Windows x64 | Scoop · portable zip · bare `QuadClicker.exe` | ✅ v0.2.2 (Scoop, zip, exe) |
+| 🐧 Debian / Ubuntu 24.04+ | `.deb` | ✅ v0.2.2 |
+| 🐧 Fedora | `.rpm` | ✅ v0.2.2 |
+| 🐧 any distro | AppImage | ✅ v0.2.2 |
+| 🐧 Arch | AUR `quadclicker-bin` | ❌ not published (recipe only) |
+| 🍎 macOS (Apple Silicon) | unsigned `.zip` | ⚠️ v0.2.2, never run on a physical Mac |
 
 <a id="install-windows"></a>
 
@@ -415,6 +415,8 @@ Needs no root, but cannot install the Wayland `uinput` setup below; run that par
 
 <details>
 <summary><b>Arch (AUR)</b></summary>
+
+> Not published yet: `yay -S quadclicker-bin` fails today. Build from the recipe with `makepkg -si` in `packaging/aur/`.
 
 ```bash
 yay -S quadclicker-bin
