@@ -42,6 +42,11 @@ mkdir -p "$shl/debian"
 : > "$shl/debian/control"
 depends=$(cd "$shl" && dpkg-shlibdeps -O -e "$stage/usr/bin/quadclicker" 2>/dev/null | sed -n 's/^shlibs:Depends=//p')
 [[ -n $depends ]] || { echo "dpkg-shlibdeps produced no Depends" >&2; exit 1; }
+# The build host is Ubuntu 24.04, where every Qt 6 library package carries the t64 suffix.
+# Debian 13 renamed only some of them (it has libqt6core6t64 but libqt6dbus6), so offer the
+# plain name as an alternative: "libfoo6t64 (>= 1) | libfoo6 (>= 1)". Without this, apt on
+# Debian 13 refuses the package ("libqt6dbus6t64 ... no choices").
+depends=$(sed -E 's/([a-z0-9.+-]+)t64( \([^)]*\))?/\1t64\2 | \1\2/g' <<<"$depends")
 size=$(du -sk "$pkg/usr" | cut -f1)
 
 cat > "$pkg/DEBIAN/control" <<EOF
