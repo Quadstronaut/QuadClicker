@@ -1,1 +1,19 @@
-<!doctype html><meta charset="utf-8"><title>QuadClicker package repositories</title><p>QuadClicker apt and rpm package repositories. Nothing is published here yet. Downloads: <a href="https://github.com/Quadstronaut/QuadClicker/releases">GitHub Releases</a>.</p>
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QuadClicker package repositories</title>
+<h1>QuadClicker package repositories</h1>
+<p>Signed apt and dnf repositories for <a href="https://github.com/Quadstronaut/QuadClicker">QuadClicker</a>. Current version: 0.2.2 (x86_64). Other downloads: <a href="https://github.com/Quadstronaut/QuadClicker/releases">GitHub Releases</a>.</p>
+<h2>Debian / Ubuntu (apt)</h2>
+<pre>sudo install -d /etc/apt/keyrings
+sudo curl -fsSL https://quadstronaut.github.io/QuadClicker/apt/quadclicker-archive-keyring.gpg \
+  -o /etc/apt/keyrings/quadclicker.gpg
+echo "deb [signed-by=/etc/apt/keyrings/quadclicker.gpg] https://quadstronaut.github.io/QuadClicker/apt stable main" \
+  | sudo tee /etc/apt/sources.list.d/quadclicker.list
+sudo apt update &amp;&amp; sudo apt install quadclicker</pre>
+<h2>Fedora (dnf)</h2>
+<pre>sudo curl -fsSL https://quadstronaut.github.io/QuadClicker/rpm/quadclicker.repo \
+  -o /etc/yum.repos.d/quadclicker.repo
+sudo dnf install quadclicker</pre>
+<h2>Signing key</h2>
+<p>QuadClicker Releases &lt;quadstronaut@users.noreply.github.com&gt;<br>
+Main key fingerprint: <code>CF73 61BB 4D33 9E31 10EA F606 1985 A90F 509E 0F2C</code><br>
+Signing subkey: <code>AF84 4BAF 41CB 1019 DA2D CCF8 07CE 039F D93F 1AF7</code> (expires 2028-11-30)<br>
+Key files: <a href="apt/quadclicker-archive-keyring.gpg">apt keyring</a>, <a href="rpm/RPM-GPG-KEY-quadclicker">RPM-GPG-KEY-quadclicker</a>.</p>

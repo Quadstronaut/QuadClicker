@@ -1,0 +1,21 @@
+Package: quadclicker
+Version: 0.2.2
+Architecture: amd64
+Maintainer: Quadstronaut <noreply@users.noreply.github.com>
+Installed-Size: 292
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.0), libqt6core6t64 (>= 6.4.0), libqt6dbus6t64 (>= 6.1.2), libqt6gui6t64 (>= 6.1.2), libqt6widgets6t64 (>= 6.3.0), libstdc++6 (>= 13.1), libx11-6, libxss1, libxtst6
+Recommends: libxcb-cursor0
+Filename: pool/main/q/quadclicker/quadclicker_0.2.2_amd64.deb
+Size: 70428
+MD5sum: df584c2558fd03aae2f66693d8bfca79
+SHA1: a49be7f0546bde902afccda486e4a6092999fe22
+SHA256: 583c91897ced777ab48ea63d63117c731e9069e4b34a9cbd9eae3d53a84e4f7c
+Section: utils
+Priority: optional
+Homepage: https://github.com/Quadstronaut/QuadClicker
+Description: Native open-source auto-clicker (Qt6, X11 and Wayland)
+ Configurable click rate, button and type, fixed or cursor position, stop
+ conditions, idle start, global hotkeys (X11), tray icon and a full CLI.
+ On Wayland, clicks go through /dev/uinput; this package loads the uinput
+ module at boot and installs a udev rule for the logged-in user.
+
