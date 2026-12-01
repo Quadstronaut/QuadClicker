@@ -105,7 +105,7 @@ The commands in step 1 below are how the key was made; they are kept for a futur
 - AppImage build and run (linuxdeploy downloads, Qt plugin deployment, icon). Tools are fetched unpinned.
 - macOS build output path and zip.
 - ~~Signed apt/dnf repos end to end.~~ Proven 2026-12-01 from the live Pages site in clean containers: `apt install quadclicker` on Ubuntu 24.04 and `dnf install quadclicker` on Fedora 45 (key imported, `repo_gpgcheck=1`), both print `QuadClicker 0.2.2`.
-- `.deb` on Debian 13: v0.2.2 does not install (`libqt6dbus6t64` does not exist there). The same `.deb` with the `t64 | plain` alternatives installs and runs on Debian 13; a `.deb` built by the changed `build.sh` is unproven until the next release.
+- `.deb` on Debian 13: v0.2.2 does not install (`libqt6dbus6t64` does not exist there). A `.deb` built by the changed `build.sh` in an Ubuntu 24.04 container installs and runs on both Debian 13 and Ubuntu 24.04 (2026-12-01); the published repository gets it with the next release.
 - Scoop `autoupdate` hash regex against a real `SHA256SUMS.txt`.
 - AUR package build (`makepkg` not available here).
 - Draft-release job (`gh release create`).
