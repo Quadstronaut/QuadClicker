@@ -24,7 +24,7 @@ Also decided here:
 - **Version source:** `VERSION` (0.2.2, the Windows project's number). csproj and CMake read it directly; `scripts/set-version.sh X.Y.Z` syncs Xcode and AppStream; `scripts/check-version.sh` (run first in the workflow) fails on drift or tag mismatch.
 - **Pre-release per push to master: dropped.** The workflow triggers on `vX.Y.Z` tags only.
 - **Windows installer:** none (would need signing to be useful). Portable zip and bare exe. The bare `QuadClicker.exe` stays because the in-app updater and Scoop fetch that exact name.
-- **Linux builds on Ubuntu 24.04** (the verified toolchain). The `.deb` depends on 24.04 library names; the `.rpm` builds natively in a Fedora container.
+- **Linux builds on Ubuntu 24.04** (the verified toolchain). `dpkg-shlibdeps` writes 24.04 library names into the `.deb`; `packaging/linux/build.sh` adds the un-suffixed name as an alternative to each `t64` name so Debian 13 can satisfy them. The `.rpm` builds natively in a Fedora container.
 - **Release visibility:** the repo is public. The workflow only creates a *draft*; drafts are visible to maintainers only until Publish is clicked.
 
 ## Cutting a release
@@ -48,9 +48,24 @@ git diff && git commit -am "QCLK-9 Point manifests at v0.3.0"   # via PR
 
 AUR: copy `packaging/aur/PKGBUILD` to the AUR git repo and run `makepkg --printsrcinfo > .SRCINFO` (operator, needs an AUR account).
 
-## Operator steps (not done: they need your identity or secrets)
+## Signing key (created 2026-12-01)
 
-1. **GPG signing key** (for the apt/dnf repos). Run on a trusted machine, passphrase in your password manager:
+| | |
+|:--|:--|
+| User ID | `QuadClicker Releases <quadstronaut@users.noreply.github.com>` |
+| Main key (certify only, never expires) | `CF73 61BB 4D33 9E31 10EA F606 1985 A90F 509E 0F2C` |
+| Signing subkey (expires 2028-11-30) | `AF84 4BAF 41CB 1019 DA2D CCF8 07CE 039F D93F 1AF7` |
+
+- **CI holds only the signing subkey**: secrets `QUADCLICKER_GPG_PRIVATE_KEY` (subkey export, the main secret key is absent from it) and `QUADCLICKER_GPG_KEY_ID` (`<subkey fingerprint>!`).
+- **The main secret key and its revocation certificate are not on any machine.** One copy exists, encrypted with `age` to the maintainer's key, in the maintainer's private off-site backup (location on ticket QCLK-9). The key has no passphrase; the `age` file is its protection.
+- **Before 2028-11-30:** restore the main key into a temporary `GNUPGHOME`, then either extend the subkey (`gpg --quick-set-expire <MAIN-FPR> 2y <SUBKEY-FPR>`) or add a new one, re-export the subkey, update both secrets, and rebuild the repository trees so the published public key carries the new expiry. Users keep the same main key.
+- **If the subkey leaks:** restore the main key, revoke the subkey, add a new one, update the secrets and republish. **If the main key leaks:** publish the revocation certificate; every user must then trust a new key.
+
+The commands in step 1 below are how the key was made; they are kept for a future replacement.
+
+## Publishing steps
+
+1. **GPG signing key** (for the apt/dnf repos). Done 2026-12-01, see above. To make a replacement, run on a trusted machine in a temporary `GNUPGHOME`:
 
    ```bash
    gpg --quick-generate-key "QuadClicker Releases <quadstronaut@users.noreply.github.com>" ed25519 cert never
@@ -71,14 +86,16 @@ AUR: copy `packaging/aur/PKGBUILD` to the AUR git repo and run `makepkg --prints
    ```
 
    Until both secrets exist the `repos` job skips itself with a notice; the `.deb`/`.rpm` files are still released.
-2. **Publish the repos.** The `repos` job attaches `quadclicker-repos-<ver>.tar.gz` (trees `apt/` and `rpm/`). Put them on the branch GitHub Pages serves:
+2. **Publish the repos (by hand, every release).** The `repos` job uploads the artifact `dist-repos` and the draft carries `quadclicker-repos-<ver>.tar.gz` (trees `apt/` and `rpm/`). Put them on the branch GitHub Pages serves:
 
    ```bash
-   git worktree add ../qclk-pages gh-pages   # create the branch once with: git checkout --orphan gh-pages
+   git worktree add ../qclk-pages gh-pages
+   git -C ../qclk-pages config core.autocrlf false   # signed files must stay byte-identical
    tar -xzf quadclicker-repos-0.2.2.tar.gz -C ../qclk-pages
+   git -C ../qclk-pages add apt rpm && git -C ../qclk-pages commit -m "QCLK-9 Publish repos for vX.Y.Z" && git -C ../qclk-pages push
    ```
 
-   Then repo Settings, Pages, deploy from `gh-pages`. Each release's tree contains only that release's packages; to keep older versions, merge into the existing `pool/` and `x86_64/` before running the builders locally (`packaging/repo/build-*-repo.sh <dir-with-all-packages> <out>`).
+   Pages serves `gh-pages` at <https://quadstronaut.github.io/QuadClicker/>; `index.html` there shows the install commands and the fingerprint (update its version line). v0.2.2 was published this way on 2026-12-01. Each release's tree contains only that release's packages; to keep older versions, merge into the existing `pool/` and `x86_64/` before running the builders locally (`packaging/repo/build-*-repo.sh <dir-with-all-packages> <out>`).
 3. **AUR account** and SSH key (aur.archlinux.org), then push the PKGBUILD.
 4. **Review and publish each draft** (check the macOS zip is acceptable, or delete it from the draft).
 
@@ -87,8 +104,8 @@ AUR: copy `packaging/aur/PKGBUILD` to the AUR git repo and run `makepkg --prints
 - `.rpm` build and install in the Fedora container; RPM repo creation (`createrepo_c`).
 - AppImage build and run (linuxdeploy downloads, Qt plugin deployment, icon). Tools are fetched unpinned.
 - macOS build output path and zip.
-- Signed apt/dnf repos end to end (no key exists to test with).
-- `.deb` installed on a clean Ubuntu 24.04 (only built and inspected on Debian 13).
+- ~~Signed apt/dnf repos end to end.~~ Proven 2026-12-01 from the live Pages site in clean containers: `apt install quadclicker` on Ubuntu 24.04 and `dnf install quadclicker` on Fedora 45 (key imported, `repo_gpgcheck=1`), both print `QuadClicker 0.2.2`.
+- `.deb` on Debian 13: v0.2.2 does not install (`libqt6dbus6t64` does not exist there). A `.deb` built by the changed `build.sh` in an Ubuntu 24.04 container installs and runs on both Debian 13 and Ubuntu 24.04 (2026-12-01); the published repository gets it with the next release.
 - Scoop `autoupdate` hash regex against a real `SHA256SUMS.txt`.
 - AUR package build (`makepkg` not available here).
 - Draft-release job (`gh release create`).

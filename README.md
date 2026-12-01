@@ -356,8 +356,8 @@ Builds come from [GitHub Releases](https://github.com/Quadstronaut/QuadClicker/r
 | Platform | Pick | Status |
 |:---|:---|:---:|
 | 🪟 Windows x64 | Scoop · portable zip · bare `QuadClicker.exe` | ✅ v0.2.2 (Scoop, zip, exe) |
-| 🐧 Debian / Ubuntu 24.04+ | `.deb` | ✅ v0.2.2 |
-| 🐧 Fedora | `.rpm` | ✅ v0.2.2 |
+| 🐧 Ubuntu 24.04+ (Debian 13 from the next release) | `.deb` · apt repository | ✅ v0.2.2 |
+| 🐧 Fedora | `.rpm` · dnf repository | ✅ v0.2.2 |
 | 🐧 any distro | AppImage | ✅ v0.2.2 |
 | 🐧 Arch | AUR `quadclicker-bin` | ❌ not published (recipe only) |
 | 🍎 macOS (Apple Silicon) | unsigned `.zip` | ⚠️ v0.2.2, never run on a physical Mac |
@@ -429,10 +429,14 @@ The recipe is [`packaging/aur/PKGBUILD`](packaging/aur/PKGBUILD).
 <details>
 <summary><b>apt / dnf repository (signed)</b></summary>
 
-Only once the maintainer has created the signing key and published the repository trees (see [`docs/PACKAGING.md`](docs/PACKAGING.md)). Then:
+Live at <https://quadstronaut.github.io/QuadClicker/> since 2026-12-01 (v0.2.2). Signing key fingerprint: `CF73 61BB 4D33 9E31 10EA F606 1985 A90F 509E 0F2C`.
+
+> [!NOTE]
+> Tested from the live repository: apt on Ubuntu 24.04, dnf on Fedora 45. The v0.2.2 `.deb` does **not** install on Debian 13 (it asks for Ubuntu's package name `libqt6dbus6t64`); that is fixed from the next release on.
 
 ```bash
 # Debian / Ubuntu
+sudo install -d /etc/apt/keyrings
 sudo curl -fsSL https://quadstronaut.github.io/QuadClicker/apt/quadclicker-archive-keyring.gpg \
   -o /etc/apt/keyrings/quadclicker.gpg
 echo "deb [signed-by=/etc/apt/keyrings/quadclicker.gpg] https://quadstronaut.github.io/QuadClicker/apt stable main" \
