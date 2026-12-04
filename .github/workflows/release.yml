@@ -130,6 +130,8 @@ jobs:
           xcodebuild -project macos/QuadClicker.xcodeproj -target QuadClicker -configuration Release \
             SYMROOT="$PWD/build/macos" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      - name: Check app icon in bundle
+        run: bash macos/ci/check-icon.sh build/macos/Release/QuadClicker.app
       - name: Zip the app
         run: |
           VER=$(tr -d '[:space:]' < VERSION)

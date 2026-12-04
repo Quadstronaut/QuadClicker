@@ -28,7 +28,7 @@
 		/* CLI */
 		AA000030 /* CliEntryPoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA100030 /* CliEntryPoint.swift */; };
 		/* Resources */
-		AA000040 /* Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = AA100040 /* Info.plist */; };
+		AA000042 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA100042 /* Assets.xcassets */; };
 		/* Tests */
 		AA000050 /* ClickRateParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA100050 /* ClickRateParserTests.swift */; };
 		AA000051 /* ClickSessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA100051 /* ClickSessionTests.swift */; };
@@ -55,6 +55,7 @@
 		AA100030 /* CliEntryPoint.swift */     = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CliEntryPoint.swift; sourceTree = "<group>"; };
 		AA100040 /* Info.plist */              = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		AA100041 /* QuadClicker.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = QuadClicker.entitlements; sourceTree = "<group>"; };
+		AA100042 /* Assets.xcassets */         = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		AA100050 /* ClickRateParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClickRateParserTests.swift; sourceTree = "<group>"; };
 		AA100051 /* ClickSessionTests.swift */   = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClickSessionTests.swift; sourceTree = "<group>"; };
 		AA100052 /* CliArgumentTests.swift */    = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CliArgumentTests.swift; sourceTree = "<group>"; };
@@ -144,6 +145,7 @@
 			children = (
 				AA100040 /* Info.plist */,
 				AA100041 /* QuadClicker.entitlements */,
+				AA100042 /* Assets.xcassets */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -249,7 +251,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				AA000040 /* Info.plist in Resources */,
+				AA000042 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -428,7 +430,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = QuadClicker/Resources/QuadClicker.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
@@ -455,7 +456,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = QuadClicker/Resources/QuadClicker.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
