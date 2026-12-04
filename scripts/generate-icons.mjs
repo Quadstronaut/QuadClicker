@@ -5,7 +5,7 @@
 // a blob, so small sizes get their own drawing of the same idea instead of a scaled-down copy.
 // macOS: Assets.xcassets/AppIcon.appiconset gets the ten sizes macOS wants (16-512 at 1x and 2x). The art is
 // scaled into the standard 824/1024 rounded-square safe area (transparent margin outside) on the near-black
-// background; 16 and 32 px canvases use the small art.
+// background; 16, 32 and 64 px canvases use the small art.
 // Run:  NODE_PATH=<dir containing node_modules/playwright> node scripts/generate-icons.mjs
 // Needs: Playwright (headless Chromium) for PNGs, Python 3 + Pillow for the .ico.
 import { createRequire } from 'node:module';
