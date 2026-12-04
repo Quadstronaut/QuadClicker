@@ -28,6 +28,10 @@ jobs:
           xcodebuild -project macos/QuadClicker.xcodeproj -target QuadClicker -configuration Release \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
 
+      # The app icon must be in the built bundle.
+      - name: Check app icon in bundle
+        run: bash macos/ci/check-icon.sh macos/build/Release/QuadClicker.app
+
       # F31: real SIGINT against the built CLI binary.
       - name: CLI SIGINT check (F31)
         run: bash macos/ci/cli-sigint.sh
