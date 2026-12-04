@@ -19,7 +19,7 @@ internal sealed class TrayManager : IDisposable
         {
             Text    = "QuadClicker - now with 4x the clicks",
             Visible = false,
-            Icon    = SystemIcons.Application
+            Icon    = LoadIcon()
         };
 
         var menu = new ContextMenuStrip();
@@ -30,6 +30,26 @@ internal sealed class TrayManager : IDisposable
 
         _icon.ContextMenuStrip = menu;
         _icon.DoubleClick     += (_, _) => ShowWindowRequested?.Invoke();
+    }
+
+    /// <summary>Loads the app icon from the assembly resources; falls back to the stock icon.</summary>
+    private static Icon LoadIcon()
+    {
+        try
+        {
+            var info = System.Windows.Application.GetResourceStream(
+                new Uri("pack://application:,,,/Assets/quadclicker.ico"));
+            if (info is not null)
+            {
+                using var stream = info.Stream;
+                return new Icon(stream);
+            }
+        }
+        catch (Exception)
+        {
+            // No WPF application or resource available (e.g. unit tests): use the fallback.
+        }
+        return SystemIcons.Application;
     }
 
     internal void Show()
