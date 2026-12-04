@@ -42,7 +42,9 @@ internal sealed class TrayManager : IDisposable
             if (info is not null)
             {
                 using var stream = info.Stream;
-                return new Icon(stream);
+                // Take the frame drawn for the tray's size (16 px at 100 % scaling, 24 at 150 %).
+                // new Icon(stream) would take the 32 px frame, which the shell then shrinks.
+                return new Icon(stream, SystemInformation.SmallIconSize);
             }
         }
         catch (Exception)
