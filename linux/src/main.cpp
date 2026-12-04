@@ -2,6 +2,7 @@
 #include "cli/CliEntryPoint.h"
 
 #include <QApplication>
+#include <QIcon>
 #include <QStyle>
 #include <QPalette>
 #include <QString>
@@ -86,6 +87,9 @@ int main(int argc, char* argv[])
     app.setApplicationVersion(QStringLiteral(QUADCLICKER_VERSION));
     app.setOrganizationName(QStringLiteral("quadstronaut"));
     app.setOrganizationDomain(QStringLiteral("com.quadstronaut.quadclicker"));
+
+    // Window and tray icon: the installed hicolor "quadclicker" icon (also set by the .desktop entry)
+    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("quadclicker")));
 
     applyDarkPalette(app);
 

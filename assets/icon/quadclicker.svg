@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 512 512" width="512" height="512">
+<!-- QuadClicker app icon: a robot arm taps the button of a computer mouse, side elevation. -->
+<rect width="512" height="512" fill="#0b0d12"/>
+<!-- Layer 1, construction: grid registered to the tool axis (x 164) and the desk (y 400); chain-dash link centre lines. -->
+<g id="construction" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 0V512M36 0V512M68 0V512M100 0V512M132 0V512M164 0V512M196 0V512M228 0V512M260 0V512M292 0V512M324 0V512M356 0V512M388 0V512M420 0V512M452 0V512M484 0V512M0 16H512M0 48H512M0 80H512M0 112H512M0 144H512M0 176H512M0 208H512M0 240H512M0 272H512M0 304H512M0 336H512M0 368H512M0 400H512M0 432H512M0 464H512M0 496H512" stroke="#3c4354" stroke-width="1" opacity=".45"/>
+<path d="M398 318L288.17 93.67M329.4 110.03L138.6 229.97M164 184V336" stroke="#9aa3b5" stroke-width="1.5" stroke-dasharray="26 7 3 7" opacity=".3"/>
+<path d="M113.81 329.42A60 60 0 0 1 167.67 259.23M86.24 334.28A88 88 0 0 1 165.23 231.34" stroke="#9aa3b5" stroke-width="1.5" stroke-dasharray="4 8" opacity=".3"/>
+</g>
+<!-- Layer 2, drawing. Weights: heavy 16 silhouette, medium 9-12 structure, hairline 3 detail; solid amber only on the probe, flange and joint pins. -->
+<g id="drawing" fill="none" stroke="#ffb347" stroke-linecap="round" stroke-linejoin="round">
+<!-- desk seen in section -->
+<path d="M96 407L84 419M128 407L116 419M160 407L148 419M192 407L180 419M224 407L212 419M256 407L244 419M288 407L276 419M320 407L308 419M352 407L340 419M384 407L372 419M416 407L404 419" stroke="#9aa3b5" stroke-width="2.5"/>
+<path d="M76 400H440" stroke="#9aa3b5" stroke-width="7"/>
+<!-- mouse: shell, scroll wheel, cord -->
+<path d="M128 400C116 400 110 390 111 378C112 364 116 354 126 347C160 324 200 300 254 300C304 300 340 326 340 360C340 386 330 400 314 400Z" stroke-width="16"/>
+<path d="M194.25 309.14A20 20 0 0 1 233.12 300.13" stroke-width="12"/>
+<path d="M111 381C99 381 97 392 86 392H76" stroke-width="11"/>
+<!-- click: impact strokes off the contact point -->
+<path d="M128.2 314.7L102.5 311M132.6 303.9L111.6 288.6M138.9 293.3L128.5 273.9" stroke-width="12"/>
+<!-- tool: probe with a rounded tip, solid flange under the wrist -->
+<path d="M154 232V305.2A10 10 0 0 0 174 305.2V232Z" fill="#ffb347" stroke-width="4"/>
+<rect x="142" y="236" width="44" height="10" rx="3" fill="#ffb347" stroke-width="2"/>
+<!-- robot: base, tapered upper arm and forearm, lightening slot -->
+<path d="M372 400L383.58 342L412.42 342L424 400Z" stroke-width="16"/>
+<path d="M366 400H430" stroke-width="16"/>
+<path d="M377.59 372H418.41" stroke-width="3"/>
+<path d="M420.91 305.7L319.86 117.49A18 18 0 0 0 287.55 133.3L374.24 328.55A26 26 0 1 0 420.91 305.7Z" stroke-width="16"/>
+<path d="M294.61 111.83L156.82 203.16A13 13 0 0 0 170.65 225.17L312.7 140.61A17 17 0 1 0 294.61 111.83Z" stroke-width="16"/>
+<path d="M377.01 261.47L337.43 180.64A6 6 0 0 0 326.65 185.92L366.23 266.75A6 6 0 0 0 377.01 261.47Z" stroke-width="3"/>
+<!-- joints: shoulder, elbow, wrist; bearing rings; pins -->
+<circle cx="398" cy="318" r="28" fill="#0b0d12" stroke-width="16"/>
+<circle cx="304" cy="126" r="24" fill="#0b0d12" stroke-width="16"/>
+<circle cx="164" cy="214" r="18" fill="#0b0d12" stroke-width="9"/>
+<path d="M414 318A16 16 0 1 0 382 318A16 16 0 1 0 414 318ZM316 126A12 12 0 1 0 292 126A12 12 0 1 0 316 126Z" stroke-width="3"/>
+<path d="M405 318A7 7 0 1 0 391 318A7 7 0 1 0 405 318ZM310 126A6 6 0 1 0 298 126A6 6 0 1 0 310 126ZM169 214A5 5 0 1 0 159 214A5 5 0 1 0 169 214Z" fill="#ffb347" stroke-width="2"/>
+</g>
+</svg>

@@ -2,6 +2,8 @@
 
 <a id="top"></a>
 
+<img src="assets/icon/png/quadclicker-128.png" alt="QuadClicker icon" width="96" height="96">
+
 # ⚡ QuadClicker
 
 **A fast, native, open-source auto-clicker for Windows, macOS, and Linux.**
