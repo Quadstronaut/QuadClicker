@@ -19,7 +19,13 @@
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
     <Platforms>x64</Platforms>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <ApplicationIcon>Assets\quadclicker.ico</ApplicationIcon>
   </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Window and tray load the icon from the assembly resources -->
+    <Resource Include="Assets\quadclicker.ico" />
+  </ItemGroup>
 
   <ItemGroup>
     <!-- Exclude the test project from the main build -->

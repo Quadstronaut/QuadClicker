@@ -2,6 +2,8 @@
 
 <a id="top"></a>
 
+<img src="assets/icon/png/quadclicker-128.png" alt="QuadClicker icon" width="96" height="96">
+
 # ⚡ QuadClicker
 
 **A fast, native, open-source auto-clicker for Windows, macOS, and Linux.**
@@ -349,18 +351,18 @@ Builds come from [GitHub Releases](https://github.com/Quadstronaut/QuadClicker/r
 > - **Linux:** no signing prompt, but check the checksum.
 
 > [!NOTE]
-> **State today.** The latest release is **v0.2.2**, published with the Windows exe and zip, Linux `.deb` / `.rpm` / AppImage / tarball, an unsigned macOS zip, and `SHA256SUMS.txt`. The Scoop manifest points at it. **AUR is not published:** there is no `quadclicker-bin` package on aur.archlinux.org yet, only the recipe in this repo. Chocolatey stays at v0.1.1 and is not offered until signing.
+> **State today.** The latest release is **v0.2.3** (2026-12-10), published with the Windows exe and zip, Linux `.deb` / `.rpm` / AppImage / tarball, an unsigned macOS zip, and `SHA256SUMS.txt`. The Scoop manifest points at it, and so does the AUR recipe in this repo. The apt and dnf repositories serve v0.2.3. **AUR is not published:** there is no `quadclicker-bin` package on aur.archlinux.org yet, only the recipe in this repo. Chocolatey stays at v0.1.1 and is not offered until signing.
 
 ### 🧭 At a glance
 
 | Platform | Pick | Status |
 |:---|:---|:---:|
-| 🪟 Windows x64 | Scoop · portable zip · bare `QuadClicker.exe` | ✅ v0.2.2 (Scoop, zip, exe) |
-| 🐧 Ubuntu 24.04+ (Debian 13 from the next release) | `.deb` · apt repository | ✅ v0.2.2 |
-| 🐧 Fedora | `.rpm` · dnf repository | ✅ v0.2.2 |
-| 🐧 any distro | AppImage | ✅ v0.2.2 |
+| 🪟 Windows x64 | Scoop · portable zip · bare `QuadClicker.exe` | ✅ v0.2.3 (Scoop, zip, exe) |
+| 🐧 Ubuntu 24.04+ (Debian 13 supported from v0.2.3) | `.deb` · apt repository | ✅ v0.2.3 |
+| 🐧 Fedora | `.rpm` · dnf repository | ✅ v0.2.3 |
+| 🐧 any distro | AppImage | ✅ v0.2.3 |
 | 🐧 Arch | AUR `quadclicker-bin` | ❌ not published (recipe only) |
-| 🍎 macOS (Apple Silicon) | unsigned `.zip` | ⚠️ v0.2.2, never run on a physical Mac |
+| 🍎 macOS (Apple Silicon) | unsigned `.zip` | ⚠️ v0.2.3, never run on a physical Mac |
 
 <a id="install-windows"></a>
 
@@ -387,7 +389,7 @@ Packages are built on **Ubuntu 24.04** (Qt 6.4+). Older distros: build from sour
 <summary><b>.deb (Debian, Ubuntu)</b></summary>
 
 ```bash
-sudo apt install ./quadclicker_0.2.2_amd64.deb
+sudo apt install ./quadclicker_0.2.3_amd64.deb
 ```
 
 </details>
@@ -396,7 +398,7 @@ sudo apt install ./quadclicker_0.2.2_amd64.deb
 <summary><b>.rpm (Fedora)</b></summary>
 
 ```bash
-sudo dnf install ./quadclicker-0.2.2-1.x86_64.rpm
+sudo dnf install ./quadclicker-0.2.3-1.x86_64.rpm
 ```
 
 </details>
@@ -405,8 +407,8 @@ sudo dnf install ./quadclicker-0.2.2-1.x86_64.rpm
 <summary><b>AppImage (any distro)</b></summary>
 
 ```bash
-chmod +x QuadClicker-0.2.2-x86_64.AppImage
-./QuadClicker-0.2.2-x86_64.AppImage
+chmod +x QuadClicker-0.2.3-x86_64.AppImage
+./QuadClicker-0.2.3-x86_64.AppImage
 ```
 
 Needs no root, but cannot install the Wayland `uinput` setup below; run that part once by hand.
@@ -429,10 +431,10 @@ The recipe is [`packaging/aur/PKGBUILD`](packaging/aur/PKGBUILD).
 <details>
 <summary><b>apt / dnf repository (signed)</b></summary>
 
-Live at <https://quadstronaut.github.io/QuadClicker/> since 2026-12-01 (v0.2.2). Signing key fingerprint: `CF73 61BB 4D33 9E31 10EA F606 1985 A90F 509E 0F2C`.
+Live at <https://quadstronaut.github.io/QuadClicker/> since 2026-12-01; serves v0.2.3 since 2026-12-10. Signing key fingerprint: `CF73 61BB 4D33 9E31 10EA F606 1985 A90F 509E 0F2C`.
 
 > [!NOTE]
-> Tested from the live repository: apt on Ubuntu 24.04, dnf on Fedora 45. The v0.2.2 `.deb` does **not** install on Debian 13 (it asks for Ubuntu's package name `libqt6dbus6t64`); that is fixed from the next release on.
+> Tested from the live repository on 2026-12-01 (with v0.2.2, not rerun for v0.2.3): apt on Ubuntu 24.04, dnf on Fedora 45. The v0.2.2 `.deb` did **not** install on Debian 13 (it asked for Ubuntu's package name `libqt6dbus6t64`). The v0.2.3 `.deb` does: it installs on Debian 13.7 and `quadclicker --version` prints `QuadClicker 0.2.3` (tested 2026-12-10 from the release file; its Depends line uses alternatives such as `libqt6core6t64 | libqt6core6`). The apt repository install path on Debian 13 was **not** run end to end; only the `.deb` file install and the repository signature and hash check were (the `InRelease` signature verifies with the published keyring and the served `.deb` hash matches the signed index).
 
 ```bash
 # Debian / Ubuntu

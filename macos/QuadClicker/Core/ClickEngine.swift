@@ -185,7 +185,9 @@ final class ClickRunner {
             // Only the run that is still current may report back. After Stop -> Start,
             // the older run finishes late; reporting here used to mark the NEW run
             // stopped while it kept clicking.
-            await MainActor.run {
+            // Capture the final value: reading the mutable var from the MainActor closure is a
+            // data-race warning now and an error in Swift 6 mode.
+            await MainActor.run { [failure] in
                 guard self.finish(token) else { return }
                 if let failure { self.onError?(failure) }
                 self.onRunEnded?()

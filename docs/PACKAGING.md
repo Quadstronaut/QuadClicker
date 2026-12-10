@@ -21,7 +21,7 @@ Operator on 2026-11-23: "Start wave 1". Wave 1 = everything that needs no code-s
 
 Also decided here:
 
-- **Version source:** `VERSION` (0.2.2, the Windows project's number). csproj and CMake read it directly; `scripts/set-version.sh X.Y.Z` syncs Xcode and AppStream; `scripts/check-version.sh` (run first in the workflow) fails on drift or tag mismatch.
+- **Version source:** `VERSION` (0.2.3, the Windows project's number). csproj and CMake read it directly; `scripts/set-version.sh X.Y.Z` syncs Xcode and AppStream; `scripts/check-version.sh` (run first in the workflow) fails on drift or tag mismatch.
 - **Pre-release per push to master: dropped.** The workflow triggers on `vX.Y.Z` tags only.
 - **Windows installer:** none (would need signing to be useful). Portable zip and bare exe. The bare `QuadClicker.exe` stays because the in-app updater and Scoop fetch that exact name.
 - **Linux builds on Ubuntu 24.04** (the verified toolchain). `dpkg-shlibdeps` writes 24.04 library names into the `.deb`; `packaging/linux/build.sh` adds the un-suffixed name as an alternative to each `t64` name so Debian 13 can satisfy them. The `.rpm` builds natively in a Fedora container.
@@ -91,11 +91,11 @@ The commands in step 1 below are how the key was made; they are kept for a futur
    ```bash
    git worktree add ../qclk-pages gh-pages
    git -C ../qclk-pages config core.autocrlf false   # signed files must stay byte-identical
-   tar -xzf quadclicker-repos-0.2.2.tar.gz -C ../qclk-pages
+   tar -xzf quadclicker-repos-<ver>.tar.gz -C ../qclk-pages
    git -C ../qclk-pages add apt rpm && git -C ../qclk-pages commit -m "QCLK-9 Publish repos for vX.Y.Z" && git -C ../qclk-pages push
    ```
 
-   Pages serves `gh-pages` at <https://quadstronaut.github.io/QuadClicker/>; `index.html` there shows the install commands and the fingerprint (update its version line). v0.2.2 was published this way on 2026-12-01. Each release's tree contains only that release's packages; to keep older versions, merge into the existing `pool/` and `x86_64/` before running the builders locally (`packaging/repo/build-*-repo.sh <dir-with-all-packages> <out>`).
+   Pages serves `gh-pages` at <https://quadstronaut.github.io/QuadClicker/>; `index.html` there shows the install commands and the fingerprint (update its version line). v0.2.2 was published this way on 2026-12-01 and v0.2.3 on 2026-12-10. Each release's tree contains only that release's packages; to keep older versions, merge into the existing `pool/` and `x86_64/` before running the builders locally (`packaging/repo/build-*-repo.sh <dir-with-all-packages> <out>`).
 3. **AUR account** and SSH key (aur.archlinux.org), then push the PKGBUILD.
 4. **Review and publish each draft** (check the macOS zip is acceptable, or delete it from the draft).
 
@@ -104,8 +104,8 @@ The commands in step 1 below are how the key was made; they are kept for a futur
 - `.rpm` build and install in the Fedora container; RPM repo creation (`createrepo_c`).
 - AppImage build and run (linuxdeploy downloads, Qt plugin deployment, icon). Tools are fetched unpinned.
 - macOS build output path and zip.
-- ~~Signed apt/dnf repos end to end.~~ Proven 2026-12-01 from the live Pages site in clean containers: `apt install quadclicker` on Ubuntu 24.04 and `dnf install quadclicker` on Fedora 45 (key imported, `repo_gpgcheck=1`), both print `QuadClicker 0.2.2`.
-- `.deb` on Debian 13: v0.2.2 does not install (`libqt6dbus6t64` does not exist there). A `.deb` built by the changed `build.sh` in an Ubuntu 24.04 container installs and runs on both Debian 13 and Ubuntu 24.04 (2026-12-01); the published repository gets it with the next release.
+- ~~Signed apt/dnf repos end to end.~~ Proven 2026-12-01 from the live Pages site in clean containers: `apt install quadclicker` on Ubuntu 24.04 and `dnf install quadclicker` on Fedora 45 (key imported, `repo_gpgcheck=1`), both print `QuadClicker 0.2.2` (v0.2.2; not rerun for v0.2.3). The live repository serves v0.2.3 since 2026-12-10: the `InRelease` signature verifies with the published keyring and the served `.deb` hash matches the signed index.
+- ~~`.deb` on Debian 13.~~ v0.2.2 did not install (`libqt6dbus6t64` does not exist there). Proven 2026-12-10 in WSL Debian 13.7: the v0.2.3 `.deb` from the release installs and `quadclicker --version` prints `QuadClicker 0.2.3` (Depends uses alternatives such as `libqt6core6t64 | libqt6core6`). Not run: `apt install quadclicker` from the live repository on Debian 13 (only the file install and the signature/hash check).
 - Scoop `autoupdate` hash regex against a real `SHA256SUMS.txt`.
 - AUR package build (`makepkg` not available here).
 - Draft-release job (`gh release create`).

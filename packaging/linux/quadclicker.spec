@@ -46,6 +46,7 @@ udevadm trigger --subsystem-match=misc --sysname-match=uinput 2>/dev/null || :
 %{_datadir}/applications/quadclicker.desktop
 %{_datadir}/metainfo/quadclicker.appdata.xml
 %{_datadir}/icons/hicolor/scalable/apps/quadclicker.svg
+%{_datadir}/icons/hicolor/*/apps/quadclicker.png
 %{_prefix}/lib/udev/rules.d/70-quadclicker-uinput.rules
 %{_prefix}/lib/modules-load.d/quadclicker.conf
 
