@@ -2,7 +2,7 @@
 # Binary package: repackages the release tarball (built in CI on Ubuntu, Qt6 sonames match Arch).
 # pkgver and sha256sums are rewritten by scripts/update-manifests.sh after each release.
 pkgname=quadclicker-bin
-pkgver=0.2.2
+pkgver=0.2.3
 pkgrel=1
 pkgdesc='Native open-source auto-clicker (Qt6; X11 and Wayland)'
 arch=('x86_64')
@@ -12,7 +12,7 @@ depends=('qt6-base' 'libxtst' 'libxss' 'xcb-util-cursor' 'hicolor-icon-theme')
 provides=('quadclicker')
 conflicts=('quadclicker')
 source=("quadclicker-$pkgver-linux-x86_64.tar.gz::$url/releases/download/v$pkgver/quadclicker-$pkgver-linux-x86_64.tar.gz")
-sha256sums=('91c34c0b5dcd005f09733ca0a6e01c206bf8793a060fbde29e7d5fbfe98414d3')
+sha256sums=('3a3072800b756687af6fa839877c9543b53272b17c1640869514acac33d0f959')
 
 package() {
   cp -a "$srcdir/usr" "$pkgdir/usr"
