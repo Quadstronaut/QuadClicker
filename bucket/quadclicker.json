@@ -1,10 +1,10 @@
 {
-    "version": "0.2.2",
+    "version": "0.2.3",
     "description": "A native, open-source auto-clicker for Windows.",
     "homepage": "https://github.com/Quadstronaut/QuadClicker/",
     "license": "MIT",
-    "url": "https://github.com/Quadstronaut/QuadClicker/releases/download/v0.2.2/QuadClicker.exe",
-    "hash": "sha256:cfc2daef99552ca7169732f8aaf2db7c5e2631f6eede9d6f37d3258b065ec204",
+    "url": "https://github.com/Quadstronaut/QuadClicker/releases/download/v0.2.3/QuadClicker.exe",
+    "hash": "sha256:30324366cfc9cb82c964076ff7f9e4aa248f24b78e6e27922bbf54079151d9b1",
     "bin": "QuadClicker.exe",
     "shortcuts": [
         [
