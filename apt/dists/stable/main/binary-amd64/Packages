@@ -1,15 +1,15 @@
 Package: quadclicker
-Version: 0.2.2
+Version: 0.2.3
 Architecture: amd64
 Maintainer: Quadstronaut <noreply@users.noreply.github.com>
-Installed-Size: 292
-Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.0), libqt6core6t64 (>= 6.4.0), libqt6dbus6t64 (>= 6.1.2), libqt6gui6t64 (>= 6.1.2), libqt6widgets6t64 (>= 6.3.0), libstdc++6 (>= 13.1), libx11-6, libxss1, libxtst6
+Installed-Size: 436
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.0), libqt6core6t64 (>= 6.4.0) | libqt6core6 (>= 6.4.0), libqt6dbus6t64 (>= 6.1.2) | libqt6dbus6 (>= 6.1.2), libqt6gui6t64 (>= 6.1.2) | libqt6gui6 (>= 6.1.2), libqt6widgets6t64 (>= 6.3.0) | libqt6widgets6 (>= 6.3.0), libstdc++6 (>= 13.1), libx11-6, libxss1, libxtst6
 Recommends: libxcb-cursor0
-Filename: pool/main/q/quadclicker/quadclicker_0.2.2_amd64.deb
-Size: 70428
-MD5sum: df584c2558fd03aae2f66693d8bfca79
-SHA1: a49be7f0546bde902afccda486e4a6092999fe22
-SHA256: 583c91897ced777ab48ea63d63117c731e9069e4b34a9cbd9eae3d53a84e4f7c
+Filename: pool/main/q/quadclicker/quadclicker_0.2.3_amd64.deb
+Size: 134588
+MD5sum: b7fb8585b6ae64191b7070628a059f9f
+SHA1: cfd00bebf758092d1b7d0c8ab76c939dc81ecfef
+SHA256: c5e64481aebc75456ba8038d0b49a46f1e93ecc0808e3533c25af8a6264dd83b
 Section: utils
 Priority: optional
 Homepage: https://github.com/Quadstronaut/QuadClicker
