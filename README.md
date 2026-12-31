@@ -63,15 +63,15 @@ QuadClicker is a fast, native, open-source auto-clicker: fully configurable, scr
 | **Click Rate** | Pick **Delay** (`ms` / `sec` / `min`) or **Frequency** (per sec / per min / per hour) via radio. CLI accepts free-form: `100ms`, `5s`, `2min`, `10/s`, `10cps`, `600/min`, `600cpm`, `60/h`, `60cph`, or a bare integer (ms). Bounds: 1 ms ≤ delay ≤ 360 min. |
 | **Mouse Button** | Left, Right, or Middle |
 | **Click Type** | Single or Double (the two clicks are sent ≤ 50 ms apart, well inside the OS double-click window; the pair counts as one click toward the rate and stop limits) |
-| **Location Modes** | Current cursor position · Fixed XY coordinate · Visual overlay picker |
+| **Location Modes** | Current cursor position · Fixed XY coordinate · Visual overlay picker (Linux Wayland: current cursor position only) |
 | **Stop Conditions** | After N clicks · After N seconds · Manual stop |
 | **Idle Detection** | Wait for N seconds of system idle before starting |
 | **Hotkeys** | Independently configurable start and stop hotkeys (global, works when minimized) |
-| **System Tray** | Minimize to tray; close button quits |
+| **System Tray** | Minimizes to the tray (menu bar on macOS). The close button quits on Windows; on Linux it hides the window and you quit from the tray menu; on macOS the app keeps running in the menu bar |
 | **Always on Top** | Optional float above all windows |
-| **Settings Persistence** | All settings saved and restored between launches |
+| **Settings Persistence** | Settings saved and restored between launches |
 | **CLI Mode** | Same binary, full headless execution |
-| **Dark Theme** | Native dark mode. Windows ships the new "Taneth" palette (deep-green hull, warm gold HUD accent); macOS and Linux still ship the original emerald-green palette in source until the redesign is ported. |
+| **Dark Theme** | The "Taneth" palette (deep-green hull, warm gold HUD accent) on all three platforms |
 
 ---
 
@@ -153,7 +153,7 @@ dotnet publish windows/QuadClicker.csproj -c Release -r win-x64 --self-contained
 <details>
 <summary>🍎 <strong>macOS</strong> — Swift / SwiftUI</summary>
 
-**Requirements:** Xcode 15+, macOS 13+, Apple Developer account (for signing/notarization)
+**Requirements:** Xcode 15+, macOS 13+. An Apple Developer account is needed only for signing and notarization.
 
 ```bash
 # Open in Xcode
@@ -167,7 +167,7 @@ xcodebuild -project macos/QuadClicker.xcodeproj \
 
 # Run tests
 xcodebuild test -project macos/QuadClicker.xcodeproj \
-                -scheme QuadClickerTests \
+                -scheme QuadClicker \
                 -destination 'platform=macOS'
 ```
 
@@ -269,10 +269,10 @@ quadclicker --minimized
 
 ## 🎨 Design System
 
-The Windows app ships the **Taneth** palette: a deep-green hull background with a warm gold HUD accent. macOS and Linux still ship the original emerald-green tokens in source — porting the new palette is tracked under the Phase 2/3 follow-ups.
+All three apps use the **Taneth** palette: a deep-green hull background with a warm gold HUD accent.
 
 <details>
-<summary>🖌️ <strong>Full Taneth token table (Windows)</strong></summary>
+<summary>🖌️ <strong>Full Taneth token table</strong></summary>
 
 | Token | Value | Usage |
 |:---|:---|:---|
@@ -299,7 +299,7 @@ The Windows app ships the **Taneth** palette: a deep-green hull background with 
 
 ## ⚙️ Settings
 
-Settings are persisted automatically on exit and loaded on launch. JSON format is identical across platforms for cross-platform compatibility.
+Settings are saved automatically on exit and loaded on launch, as JSON. The key names match across platforms, but some values are encoded differently, so do not copy a settings file from one operating system to another.
 
 | Platform | Settings Path |
 |:---|:---|
@@ -316,14 +316,14 @@ Settings are persisted automatically on exit and loaded on launch. JSON format i
 | Phase | Description | Status |
 |:---:|:---|:---:|
 | 0 | Monorepo restructure + CI/CD skeleton | ✅ Done |
-| 1 | Windows WPF — shipped at **v0.1.1** as a single-file EXE; version label visible bottom-right of the window, tray tooltip "QuadClicker - now with 4x the clicks" | ✅ Done |
+| 1 | Windows WPF — released; version label bottom-right of the window, tray tooltip "QuadClicker - now with 4x the clicks" | ✅ Done |
 | 2 | macOS SwiftUI — code-complete; **compiles and passes its unit tests in CI** (`build-macos.yml`, `macos-26` runner, unsigned). CI also drives real input events (clicks, double-click, SIGINT) on the runner; never used on a physical Mac | 🔨 Builds in CI, never run |
-| 3 | Linux Qt6/C++ — **build verified** on Ubuntu 24.04 (Qt 6.4.2) under WSL2/WSLg: clean compile, all unit tests pass, CLI happy + parse-error paths exercised, GUI launches and renders. CI (`build-linux.yml`) runs the real build, the unit tests, and the click-engine tests against a virtual X server (Xvfb). No `.deb` / AppImage published yet. | ✅ Built + tested |
+| 3 | Linux Qt6/C++ — **build verified** on Ubuntu 24.04 (Qt 6.4.2) under WSL2/WSLg: clean compile, all unit tests pass, CLI happy + parse-error paths exercised, GUI launches and renders. CI (`build-linux.yml`) runs the real build, the unit tests, and the click-engine tests against a virtual X server (Xvfb). `.deb`, `.rpm`, AppImage and tarball are on the releases page. | ✅ Released |
 
 ### ⚠️ Known Limitations
 
 > [!WARNING]
-> **Linux Wayland:** Global hotkeys are **not supported** under Wayland. `XGrabKey` (X11) is used; the `HotkeyManager` detects the Wayland platform at startup and disables itself entirely. Use the Start/Stop button or the system tray instead. A compositor-side D-Bus shortcut API is a future milestone.
+> **Linux Wayland:** Global hotkeys are **not supported** under Wayland. `XGrabKey` (X11) is used; the `HotkeyManager` detects the Wayland platform at startup and disables itself entirely. Use the Start/Stop button or the system tray instead. A compositor-side D-Bus shortcut API is not implemented. Fixed-coordinate clicking is also unavailable on Wayland (the app cannot move the pointer).
 
 > [!NOTE]
 > The mode-based **Click Rate** redesign and the **Taneth** palette are now in all three platforms' source. Linux is verified end-to-end; the macOS source has them and builds in CI, and CI drives its input paths on a macOS runner, but it has never been used on a physical Mac.
@@ -418,10 +418,11 @@ Needs no root, but cannot install the Wayland `uinput` setup below; run that par
 <details>
 <summary><b>Arch (AUR)</b></summary>
 
-> Not published yet: `yay -S quadclicker-bin` fails today. Build from the recipe with `makepkg -si` in `packaging/aur/`.
+> Not published on the AUR yet, so `yay -S quadclicker-bin` fails. Build from the recipe in this repo:
 
 ```bash
-yay -S quadclicker-bin
+cd packaging/aur
+makepkg -si
 ```
 
 The recipe is [`packaging/aur/PKGBUILD`](packaging/aur/PKGBUILD).
@@ -501,7 +502,7 @@ flowchart LR
     CHK --> MAC["macOS<br/>unsigned zip"]
     WIN & LIN & RPM & MAC --> SUMS["SHA256SUMS.txt"]
     SUMS --> DRAFT["DRAFT release<br/>(maintainer publishes)"]
-    DRAFT --> MAN["update-manifests.sh<br/>Scoop + AUR"]
+    DRAFT -->|published| MAN["update-manifests.yml<br/>opens Scoop + AUR PR"]
 ```
 
 Maintainer steps and what is deliberately out of scope: [`docs/PACKAGING.md`](docs/PACKAGING.md) and [`RELEASE_BAR.md`](RELEASE_BAR.md).

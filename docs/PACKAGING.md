@@ -35,7 +35,9 @@ git commit -am "QCLK-9 Release 0.3.0"   # on a branch, merged via PR
 git tag v0.3.0 && git push origin v0.3.0
 ```
 
-The workflow opens a draft release with every asset and `SHA256SUMS.txt`. Review it, click **Publish**, then:
+The workflow opens a draft release with every asset and `SHA256SUMS.txt`. Review it and click **Publish**. Publishing starts `.github/workflows/update-manifests.yml`, which opens a pull request that points the Scoop manifest and the AUR PKGBUILD at the new release. Merge it. (That needs the repository setting Actions > "Allow GitHub Actions to create and approve pull requests".)
+
+If the workflow fails, do the same by hand:
 
 ```bash
 gh release download v0.3.0 -p SHA256SUMS.txt
@@ -99,13 +101,10 @@ The commands in step 1 below are how the key was made; they are kept for a futur
 3. **AUR account** and SSH key (aur.archlinux.org), then push the PKGBUILD.
 4. **Review and publish each draft** (check the macOS zip is acceptable, or delete it from the draft).
 
-## Unproven until the workflow runs on GitHub
+## Proven and not proven
 
-- `.rpm` build and install in the Fedora container; RPM repo creation (`createrepo_c`).
-- AppImage build and run (linuxdeploy downloads, Qt plugin deployment, icon). Tools are fetched unpinned.
-- macOS build output path and zip.
+The tag workflow has produced the v0.2.2 and v0.2.3 releases, so the `.rpm` build, the AppImage build, the macOS zip and the draft-release job all run. AppImage tools are still fetched unpinned.
 - ~~Signed apt/dnf repos end to end.~~ Proven 2026-12-01 from the live Pages site in clean containers: `apt install quadclicker` on Ubuntu 24.04 and `dnf install quadclicker` on Fedora 45 (key imported, `repo_gpgcheck=1`), both print `QuadClicker 0.2.2` (v0.2.2; not rerun for v0.2.3). The live repository serves v0.2.3 since 2026-12-10: the `InRelease` signature verifies with the published keyring and the served `.deb` hash matches the signed index.
 - ~~`.deb` on Debian 13.~~ v0.2.2 did not install (`libqt6dbus6t64` does not exist there). Proven 2026-12-10 in WSL Debian 13.7: the v0.2.3 `.deb` from the release installs and `quadclicker --version` prints `QuadClicker 0.2.3` (Depends uses alternatives such as `libqt6core6t64 | libqt6core6`). Not run: `apt install quadclicker` from the live repository on Debian 13 (only the file install and the signature/hash check).
-- Scoop `autoupdate` hash regex against a real `SHA256SUMS.txt`.
-- AUR package build (`makepkg` not available here).
-- Draft-release job (`gh release create`).
+- Not verified: running the released AppImage; the Scoop `autoupdate` hash regex against a real `SHA256SUMS.txt`.
+- Not verified: AUR package build (`makepkg` not available where this was written).

@@ -1,12 +1,12 @@
 # Code Signing Guide — QuadClicker
 
 **Author:** Quadstronaut
-**Last updated:** 2026-03-23
+**Status (2026-12-31):** nothing here is in use. No QuadClicker binary is code-signed, `release.yml` has no Windows or macOS signing step, and the certificates and GitHub secrets named below do not exist. This is a how-to for adding signing later; prices are not re-verified. The one thing that is signed, the apt and dnf repository metadata, is described in [docs/PACKAGING.md](docs/PACKAGING.md).
 
 This document details the steps required to code-sign QuadClicker binaries on all three platforms. Code signing is required to:
 - Prevent Windows SmartScreen from blocking the installer/EXE
 - Pass macOS Gatekeeper and notarization checks
-- Provide GPG-verified downloads on Linux
+- Provide GPG-verified downloads on Linux (the apt and dnf repositories already do this)
 
 ---
 
@@ -207,65 +207,7 @@ QuadClicker uses `CGEventPost` to inject mouse events. macOS requires the app to
 
 ## 3. Linux — GPG Signing
 
-Linux package managers use GPG to verify package authenticity. There is no mandatory signing requirement like Windows/macOS, but it is standard practice for professional distributions.
-
-### 3.1 Generate a GPG Key (if you don't have one)
-
-```bash
-gpg --full-generate-key
-# Choose: RSA and RSA, 4096 bits, key does not expire (or set expiry)
-# Real name: Quadstronaut
-# Email: your@email.com
-# Comment: QuadClicker signing key
-```
-
-### 3.2 Export and Publish Your Public Key
-
-```bash
-# Get your key ID
-gpg --list-secret-keys --keyid-format LONG
-
-# Export public key
-gpg --armor --export YOUR_KEY_ID > quadclicker-signing-key.asc
-
-# Publish to keyservers
-gpg --keyserver keyserver.ubuntu.com --send-keys YOUR_KEY_ID
-gpg --keyserver keys.openpgp.org --send-keys YOUR_KEY_ID
-```
-
-Host the public key at a well-known URL, e.g.:
-`https://github.com/Quadstronaut/QuadClicker/releases/download/signing-key/quadclicker-signing-key.asc`
-
-### 3.3 Sign Release Artifacts
-
-```bash
-# Sign a file (detached signature)
-gpg --armor --detach-sign QuadClicker-linux-x86_64.tar.gz
-# Produces: QuadClicker-linux-x86_64.tar.gz.asc
-
-# Sign the .deb package
-dpkg-sig --sign builder quadclicker_1.0.0_amd64.deb
-
-# Verify
-gpg --verify QuadClicker-linux-x86_64.tar.gz.asc QuadClicker-linux-x86_64.tar.gz
-```
-
-### 3.4 APT Repository Signing (for apt distribution)
-
-If hosting a custom APT repository:
-```bash
-# Generate Release file and sign it
-apt-ftparchive release . > Release
-gpg --default-key YOUR_KEY_ID -abs -o Release.gpg Release
-gpg --default-key YOUR_KEY_ID --clearsign -o InRelease Release
-```
-
-### 3.5 Required GitHub Secrets (Linux)
-
-| Secret name | Value |
-|---|---|
-| `GPG_PRIVATE_KEY` | ASCII-armored private key: `gpg --armor --export-secret-keys YOUR_KEY_ID` |
-| `GPG_PASSPHRASE` | Passphrase for the GPG key |
+Already done for the apt and dnf repositories: key, secret names (`QUADCLICKER_GPG_PRIVATE_KEY`, `QUADCLICKER_GPG_KEY_ID`), renewal date and publishing steps are in [docs/PACKAGING.md](docs/PACKAGING.md#signing-key-created-2026-12-01). Release files themselves carry no detached signature; verify them with `SHA256SUMS.txt`.
 
 ---
 
@@ -305,7 +247,7 @@ gpg --default-key YOUR_KEY_ID --clearsign -o InRelease Release
     codesign --deep --force --verify --verbose \
       --sign "Developer ID Application: Quadstronaut (${{ secrets.MACOS_NOTARYTOOL_TEAM_ID }})" \
       --options runtime \
-      --entitlements macos/entitlements.plist \
+      --entitlements macos/QuadClicker/Resources/QuadClicker.entitlements \
       QuadClicker.app
     hdiutil create -volname QuadClicker -srcfolder QuadClicker.app -ov -format UDZO QuadClicker.dmg
     xcrun notarytool submit QuadClicker.dmg \
@@ -314,16 +256,6 @@ gpg --default-key YOUR_KEY_ID --clearsign -o InRelease Release
       --password "${{ secrets.MACOS_NOTARYTOOL_APP_PASSWORD }}" \
       --wait
     xcrun stapler staple QuadClicker.dmg
-```
-
-### Linux GPG signing in CI
-
-```yaml
-- name: Sign Linux artifacts
-  run: |
-    echo "${{ secrets.GPG_PRIVATE_KEY }}" | gpg --batch --import
-    echo "${{ secrets.GPG_PASSPHRASE }}" | gpg --batch --yes --passphrase-fd 0 \
-      --armor --detach-sign QuadClicker-linux-x86_64.tar.gz
 ```
 
 ---
@@ -335,7 +267,7 @@ gpg --default-key YOUR_KEY_ID --clearsign -o InRelease Release
 | Windows (Azure Trusted Signing) | Cloud HSM cert | 3 years | Renew in Azure portal before expiry |
 | Windows (PFX/EV) | EV Code Signing | 1–3 years | Purchase renewal from CA, re-export PFX, update GitHub secret |
 | macOS | Developer ID | While enrolled | Annual $99 Apple Developer Program renewal keeps cert valid |
-| Linux | GPG key | No expiry (or set expiry) | If expiry set, run `gpg --edit-key` → `expire` before expiry date |
+| Linux | GPG signing subkey | Expires 2028-11-30 | See [docs/PACKAGING.md](docs/PACKAGING.md#signing-key-created-2026-12-01) |
 
 **Important:** Signing a binary with an expired certificate will cause verification failures on end-user machines. Set calendar reminders 60 days before expiry.
 
@@ -346,4 +278,4 @@ gpg --default-key YOUR_KEY_ID --clearsign -o InRelease Release
 - **macOS Accessibility:** CGEventPost requires Accessibility permission. Apple does NOT allow this in the Mac App Store — QuadClicker must be distributed outside the store (direct DMG or Homebrew cask). This is by design.
 - **Windows EV USB token:** EV certs require the physical USB token to be present for signing. For CI/CD, Azure Trusted Signing is the modern alternative — highly recommended.
 - **Legal entity name:** The company name you use on the Windows EV cert and Apple Developer account should be consistent. Decide this before purchasing certificates.
-- **App Bundle ID (macOS):** You'll need a Bundle ID before notarization. Suggested: `com.quadstronaut.quadclicker` — update once the real company/product name is finalized.
+- **App Bundle ID (macOS):** You'll need a Bundle ID before notarization. It is `com.quadstronaut.quadclicker` — this is the identifier the Xcode project already uses.
