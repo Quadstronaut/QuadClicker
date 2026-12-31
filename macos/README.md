@@ -34,4 +34,4 @@ xcodebuild test -project macos/QuadClicker.xcodeproj \
                 -destination 'platform=macOS'
 ```
 
-> **Note:** `CGEventPost` and global hotkeys require Accessibility permission. The app prompts on first launch when hotkeys are configured. Without signing and notarization, Gatekeeper blocks the first launch — see [`CODE_SIGNING.md`](../CODE_SIGNING.md).
+> **Note:** `CGEventPost` and global hotkeys require Accessibility permission. The app prompts at every launch until the permission is granted. Without signing and notarization, Gatekeeper blocks the first launch — see [`CODE_SIGNING.md`](../CODE_SIGNING.md).

@@ -67,7 +67,7 @@ QuadClicker is a fast, native, open-source auto-clicker: fully configurable, scr
 | **Stop Conditions** | After N clicks · After N seconds · Manual stop |
 | **Idle Detection** | Wait for N seconds of system idle before starting |
 | **Hotkeys** | Independently configurable start and stop hotkeys (global, works when minimized) |
-| **System Tray** | Minimizes to the tray (menu bar on macOS). The close button quits on Windows; on Linux it hides the window and you quit from the tray menu; on macOS the app keeps running in the menu bar |
+| **System Tray** | Windows and Linux hide to the tray on minimize; on macOS the window goes to the Dock and the app also has a menu bar item. The close button quits on Windows; on Linux it hides the window and you quit from the tray menu; on macOS the app keeps running in the menu bar |
 | **Always on Top** | Optional float above all windows |
 | **Settings Persistence** | Settings saved and restored between launches |
 | **CLI Mode** | Same binary, full headless execution |
@@ -118,7 +118,7 @@ graph TD
     W --> BW --> EXE
     M --> BM
     L --> BL
-    BW & BM & BL --> R --> EXE
+    W & M & L -->|"tag vX.Y.Z"| R --> EXE
     EXE --> PKG
 ```
 
@@ -172,7 +172,7 @@ xcodebuild test -project macos/QuadClicker.xcodeproj \
 ```
 
 > [!WARNING]
-> `CGEventPost` and global hotkeys require **Accessibility permission**. The app prompts on first launch when hotkeys are configured. Code signing and notarization are required for distribution — see `CODE_SIGNING.md`.
+> `CGEventPost` and global hotkeys require **Accessibility permission**. The app prompts at every launch until the permission is granted. Code signing and notarization are required for distribution — see `CODE_SIGNING.md`.
 
 </details>
 
@@ -342,7 +342,7 @@ Settings are saved automatically on exit and loaded on launch, as JSON. The key 
 [![AppImage](https://img.shields.io/badge/AppImage-any_distro-2C3E50?logo=linux&logoColor=white)](#install-linux)
 [![AUR](https://img.shields.io/badge/AUR-quadclicker--bin-1793D1?logo=archlinux&logoColor=white)](#install-linux)
 
-Builds come from [GitHub Releases](https://github.com/Quadstronaut/QuadClicker/releases/latest). Every release carries a `SHA256SUMS.txt`.
+Builds come from [GitHub Releases](https://github.com/Quadstronaut/QuadClicker/releases/latest). Releases from v0.2.2 on carry a `SHA256SUMS.txt`.
 
 > [!WARNING]
 > **Every binary is unsigned.** No code-signing certificate or Apple identity is in place yet.
